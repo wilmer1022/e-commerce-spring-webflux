@@ -1,0 +1,28 @@
+Authentication Microservice (Auth)
+
+- Bounded Context: Authentication and Authorization.
+- Ubiquitous Language: User, Credentials, Access Token, Role, Permissions.
+- Entities: User (with a unique identity).
+- Aggregates: You could think of the user as an aggregate that manages its own credentials.
+
+Product Microservice (Product)
+
+- Bounded Context: Product Catalog.
+- Ubiquitous Language: Product, SKU, Price, Stock, Category.
+- Entities: Product, Category.
+- Value Objects: Price, Stock.
+- Repositories: ProductRepository, CategoryRepository.
+
+Shopping Cart Microservice (Shopping Cart)
+
+- Bounded Context: Purchasing Process.
+- Ubiquitous Language: Shopping Cart, Product, Cart Item, Quantity, Total Cost.
+- Entities: Shopping Cart
+- Aggregates: The Shopping Cart is an aggregate that contains a collection of Cart Items. The logic for adding and removing items from the cart is encapsulated within the Shopping Cart aggregate.
+
+Notification Service (Notification)
+
+- Bounded Context: Communications.
+- Ubiquitous Language: Notification, Message, Notification Channel (Email, SMS, Push Notification), Notification Status.
+- Entities: Notification
+- Domain Services: NotificationService, to orchestrate the sending of notifications through different channels.

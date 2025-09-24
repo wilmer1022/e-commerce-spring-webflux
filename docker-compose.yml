@@ -1,0 +1,21 @@
+services:
+  user-ms-db:
+    image: postgres
+    container_name: user-ms-db
+    restart: always
+    environment:
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+      - POSTGRES_DB=user-ms-db
+    ports:
+      - "5432:5432"
+    volumes:
+      - user-ms-db:/var/lib/postgresql/data
+    networks:
+      - ms_network
+
+volumes:
+  user-ms-db:
+
+networks:
+  ms_network:
